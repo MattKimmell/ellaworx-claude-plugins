@@ -125,6 +125,31 @@ describe("the ellaworx plugin", () => {
 			url: "https://platform.ellaworx.ai/api/mcp",
 		});
 	});
+
+	it("holds only files the plugin directory accepts", () => {
+		// The directory refuses scripts, programs and package or build files
+		// from organizations that are not Verified: Markdown, JSON, the
+		// licence and the listing icon only. Maintainer tooling stays outside
+		// the plugin folder.
+		const files = (dir) =>
+			readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+				const path = join(dir, entry.name);
+				if (!entry.isDirectory()) return [path];
+				return path === join(EVALS, "results") ? [] : files(path);
+			});
+		const accepted = (path) =>
+			/\.(md|json)$/.test(path) ||
+			path === join(PLUGIN, "LICENSE") ||
+			/\/\.claude-plugin\/icon\.(png|jpg)$/.test(path);
+
+		assert.deepEqual(
+			files(PLUGIN)
+				.filter((path) => !accepted(path))
+				.map((path) => path.slice(PLUGIN.length + 1)),
+			[],
+		);
+		assert.ok(!existsSync(join(PLUGIN, "package.json")));
+	});
 });
 
 describe("the plugin's evals", () => {
