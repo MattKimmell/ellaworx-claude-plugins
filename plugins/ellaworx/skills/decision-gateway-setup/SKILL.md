@@ -5,7 +5,11 @@ description: Set up and use Ellaworx decisions end to end. Use when the user wan
 
 # Decision Gateway setup
 
-Use the tools of the Ellaworx connector.
+Use the tools of the Ellaworx connector. For open-ended business rules use
+`decision-architect`. For extraction from supplied prompts use
+`prompt-to-decision`. Reuse a reviewed draft and confirmed labels from
+either skill. Resolve outstanding policy questions before saving. A handoff
+does not authorize changes or runs. For investigations use `decision-doctor`.
 
 ## Always
 
@@ -50,7 +54,7 @@ get an explicit yes before replacing it. Then `set_decision_chain`; use
 
 Details: [schema-authoring.md](references/schema-authoring.md).
 
-1. Ask what should be decided, in plain words.
+1. Ask what should be decided, in plain words, if still unknown.
 2. `list_decision_schemas` so a name is not reused (with `incomplete`, say some
    names may be missing); `list_registries`, and `create_registry` only if
    there is none and the user agrees.
@@ -66,7 +70,9 @@ suggested version and any warnings, and publish only what the user confirms. Wit
 ## 4. Test
 
 Offer `run_decision` with sample inputs. Say first that a run spends their
-provider's credit. Offer a side-by-side comparison of providers.
+provider's credit. For any model or provider comparison, use
+`model-benchmark` and its separate data, cost and explicit consent review.
+If unavailable, stop at a plan. Never run a comparison through setup.
 
 ## 5. Integrate
 
