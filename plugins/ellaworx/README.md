@@ -69,5 +69,7 @@ form, and you create your app's key in the web app.
 
 ## Privacy and support
 
+Documentation: https://docs.ellaworx.ai
 Privacy policy: https://www.ellaworx.ai/privacy-policy
+Terms of service: https://www.ellaworx.ai/terms-of-service
 Support: support@ellavox.ai
