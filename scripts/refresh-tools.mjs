@@ -14,7 +14,7 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 
 const PLUGIN = join(import.meta.dirname, "../plugins/ellaworx");
-const SNAPSHOT = join(PLUGIN, "evals/mocks/ellaworx/_tools.json");
+const SNAPSHOT = join(import.meta.dirname, "../evals/ellaworx/mocks/ellaworx/_tools.json");
 
 const key = process.env.ELLAWORX_API_KEY;
 if (!key) {

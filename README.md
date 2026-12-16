@@ -23,6 +23,9 @@ claude.ai and Cowork: an organization Owner adds
 `ellavox-ai/ellaworx-claude-plugins` under Organization settings, Plugins &
 skills, Add, Sync from GitHub.
 
+Skill only (claude.ai upload or another skill-aware agent): zip a folder under
+`plugins/ellaworx/skills/` and upload it, then add the connector yourself.
+
 You need an Ellaworx account. Sign in when your client asks (in Claude Code,
 from `/mcp`), then pick one organization and allow access. The connector acts
 with your own role, and Claude confirms every change in the conversation. The
@@ -37,9 +40,10 @@ plugins/ellaworx/
   .mcp.json                       the Ellaworx connector (remote MCP server)
   skills/decision-gateway-setup/  the decision skill and its reference pages
   skills/agent-lifecycle/         the agent skill and its reference pages
-  evals/                          scenarios for `claude plugin eval`
+evals/ellaworx/                   scenarios for `claude plugin eval`, kept out of the plugin
 scripts/refresh-tools.mjs         refreshes the evals' copy of the connector's tools
 scripts/staging.sh                runs Claude Code with the plugin pointed at staging
+scripts/eval.sh                   runs the evals against a copy of the plugin
 test/                             consistency checks, run in CI
 ```
 
@@ -64,7 +68,7 @@ claude plugin validate --strict .
 ```
 
 `npm test` checks the plugin against
-`plugins/ellaworx/evals/mocks/ellaworx/_tools.json`, the connector's
+`evals/ellaworx/mocks/ellaworx/_tools.json`, the connector's
 `tools/list`:
 
 - each skill names only tools that exist, and the tools it must;
@@ -111,7 +115,7 @@ staging key instead.
 ### Evals
 
 The skill's evals are run by hand and every run is a billed model call. See
-[plugins/ellaworx/evals/README.md](plugins/ellaworx/evals/README.md).
+[evals/ellaworx/README.md](evals/ellaworx/README.md).
 
 ### Releasing
 

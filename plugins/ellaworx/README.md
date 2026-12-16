@@ -13,21 +13,11 @@ Work with Ellaworx from a conversation.
 The plugin holds one connector (`ellaworx`) and these two skills. It has no
 hooks, executables or local servers.
 
-## Install
+## Get it
 
-Claude Code:
-
-```bash
-claude plugin marketplace add ellavox-ai/ellaworx-claude-plugins
-claude plugin install ellaworx@ellaworx
-```
-
-claude.ai and Cowork: an organization Owner adds
-`ellavox-ai/ellaworx-claude-plugins` under Organization settings, Plugins &
-skills, Add, Sync from GitHub.
-
-Skill only (claude.ai upload or another skill-aware agent): zip a folder under
-`skills/` and upload it, then add the connector yourself.
+Ellaworx is listed in the Claude plugin directory. For other ways to add it, or
+to use a skill on its own, see the
+[repository README](https://github.com/ellavox-ai/ellaworx-claude-plugins#install).
 
 ## Endpoints and data
 

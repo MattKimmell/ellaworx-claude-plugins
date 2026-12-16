@@ -1,7 +1,7 @@
 /**
  * Keeps the ellaworx plugin consistent with the connector it describes.
  *
- * `evals/mocks/ellaworx/_tools.json` is the connector's `tools/list`. Each skill
+ * `evals/ellaworx/mocks/ellaworx/_tools.json` is the connector's `tools/list`. Each skill
  * may name only tools listed there, and every eval mock must answer in the
  * shape of its tool's `outputSchema`.
  */
@@ -15,7 +15,7 @@ import Ajv from "ajv";
 const ROOT = join(import.meta.dirname, "..");
 const PLUGIN = join(ROOT, "plugins/ellaworx");
 const SKILLS = join(PLUGIN, "skills");
-const EVALS = join(PLUGIN, "evals");
+const EVALS = join(ROOT, "evals/ellaworx");
 const MOCKS = join(EVALS, "mocks/ellaworx");
 
 const read = (path) => readFileSync(path, "utf8");
@@ -135,7 +135,7 @@ describe("the ellaworx plugin", () => {
 			readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
 				const path = join(dir, entry.name);
 				if (!entry.isDirectory()) return [path];
-				return path === join(EVALS, "results") ? [] : files(path);
+				return files(path);
 			});
 		const accepted = (path) =>
 			/\.(md|json)$/.test(path) ||
@@ -149,6 +149,8 @@ describe("the ellaworx plugin", () => {
 			[],
 		);
 		assert.ok(!existsSync(join(PLUGIN, "package.json")));
+		// Evals hold test data the directory would review as plugin text.
+		assert.ok(!existsSync(join(PLUGIN, "evals")));
 	});
 });
 
