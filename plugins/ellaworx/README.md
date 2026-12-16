@@ -10,14 +10,8 @@ Work with Ellaworx from a conversation.
   Retell, ElevenLabs or Telnyx, change their config, check them for drift,
   deploy them to an environment and read the deployment records.
 
-The plugin holds one connector (`ellaworx`) and these two skills. It has no
-hooks, executables or local servers.
-
-## Get it
-
-Ellaworx is listed in the Claude plugin directory. For other ways to add it, or
-to use a skill on its own, see the
-[repository README](https://github.com/ellavox-ai/ellaworx-claude-plugins).
+The plugin holds one connector (`ellaworx`) and these two skills. Nothing in it
+runs on your computer.
 
 ## Endpoints and data
 
