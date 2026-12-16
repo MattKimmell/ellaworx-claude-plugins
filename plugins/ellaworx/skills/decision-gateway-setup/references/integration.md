@@ -28,8 +28,8 @@ Write a small typed function in the repository's language and style, for example
 - Surface `409`, `422` and other `4xx` as typed errors carrying `code`.
 - No personal data in `metadata`.
 
-Add `ELLAWORX_API_KEY=` to `.env.example` or the configuration docs, never a
-real value. When the repository has a test setup, add a unit test with a mocked
+List `ELLAWORX_API_KEY` with an empty value wherever the project documents its
+environment, never a real value. When the repository has a test setup, add a unit test with a mocked
 fetch and run it.
 
 ## The key
