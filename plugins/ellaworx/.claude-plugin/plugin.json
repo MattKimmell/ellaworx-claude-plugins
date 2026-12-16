@@ -10,5 +10,21 @@
   "license": "MIT",
   "repository": "https://github.com/ellavox-ai/ellaworx-claude-plugins",
   "homepage": "https://github.com/ellavox-ai/ellaworx-claude-plugins/tree/main/plugins/ellaworx",
-  "privacyPolicyUrl": "https://www.ellaworx.ai/privacy-policy"
+  "documentationUrl": "https://docs.ellaworx.ai",
+  "privacyPolicyUrl": "https://www.ellaworx.ai/privacy-policy",
+  "termsOfServiceUrl": "https://www.ellaworx.ai/terms-of-service",
+  "keywords": [
+    "ellaworx",
+    "decisions",
+    "decision gateway",
+    "llm routing",
+    "classification",
+    "voice agents",
+    "agent deployment",
+    "drift detection",
+    "vapi",
+    "retell",
+    "elevenlabs",
+    "telnyx"
+  ]
 }
