@@ -14,8 +14,8 @@ Write a small typed function in the repository's language and style, for example
   an option is the listed ids or any other string (in TypeScript,
   `"a" | "b" | (string & {})`). Handle an id the app does not know, for
   example by sending that case to a person, rather than failing.
-- Read `ELLAWORX_API_KEY` and `ELLAWORX_BASE_URL` from the environment, with
-  the defaults in `envVars`. Fail clearly when the key is missing.
+- Take the key and the base address from the variable names and defaults the
+  tool returns. Fail clearly when the key is missing.
 - Pin the schema with the major range (`@^1`) the tool returns. An exact pin is
   stable but stops working if that version is blocked.
 - The gateway tries each provider of the environment's chain in turn, 5 s each
@@ -28,9 +28,8 @@ Write a small typed function in the repository's language and style, for example
 - Surface `409`, `422` and other `4xx` as typed errors carrying `code`.
 - No personal data in `metadata`.
 
-List `ELLAWORX_API_KEY` with an empty value wherever the project documents its
-environment, never a real value. When the repository has a test setup, add a unit test with a mocked
-fetch and run it.
+Never write a key into the repository. When the repository has tests, add a
+unit test with a mocked network call and run it.
 
 ## The key
 
@@ -38,7 +37,6 @@ The user creates it at the link in `apiKeys`, choosing **Run decisions**
 (`decisions:run`) only. Read access (`decisions:read`) comes with it, so the key
 can also read schemas, logs and statistics: tell the user to keep it as a
 secret. Its owner needs access to the environment and to the schema's
-registry. They set it in their
-environment themselves; never ask to see it.
+registry. They store it themselves; never ask to see it.
 
 Pass on any `warnings` the tool returns.

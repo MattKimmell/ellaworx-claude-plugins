@@ -17,7 +17,7 @@ hooks, executables or local servers.
 
 Ellaworx is listed in the Claude plugin directory. For other ways to add it, or
 to use a skill on its own, see the
-[repository README](https://github.com/ellavox-ai/ellaworx-claude-plugins#install).
+[repository README](https://github.com/ellavox-ai/ellaworx-claude-plugins).
 
 ## Endpoints and data
 
