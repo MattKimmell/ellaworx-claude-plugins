@@ -64,7 +64,11 @@ Details: [schema-authoring.md](references/schema-authoring.md).
    `publish_decision_schema`.
 
 To change a published one, `update_decision_schema`: show the differences, the
-suggested version and any warnings, and publish only what the user confirms. With
+suggested version and any warnings, and publish only what the user confirms.
+`update_decision_schema` only saves an unpublished draft, and it is how the
+differences are produced: when the user asks for the change, that request is
+the confirmation for it. Don't stop to ask first. Raise open details (such as a
+new input's value in an existing example) alongside the diff. With
 `diffFromLatest`, the change was made from an older version: show that diff too.
 
 ## 4. Test
